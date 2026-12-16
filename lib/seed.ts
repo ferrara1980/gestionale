@@ -1,0 +1,198 @@
+import type { Shipment, StorageEnvelope } from "@/lib/types";
+
+/**
+ * Tre spedizioni realistiche, solo se il browser non ha ancora un registro.
+ * Gli id sono fissi così un eventuale ripristino è ripetibile.
+ * Nessun allegato di esempio: i file base64 riempirebbero subito la quota.
+ */
+export function createSeedShipments(): Shipment[] {
+  return [
+    {
+      id: "10000000-0000-4000-8000-000000000003",
+      projectName: "Vendemmia Valpolicella 2026",
+      shipDate: "2026-11-06",
+      carrier: "Albini e Pitigliani",
+      status: "in_carico",
+      shippedAt: null,
+      tracking: "",
+      driveUrl: "",
+      notes:
+        "Non accatastare i cartoni del vino. Tenere il mezzo all'ombra e consegnare in accettazione merci entro le 11.",
+      createdAt: "2026-11-03T08:05:00.000Z",
+      updatedAt: "2026-11-03T08:05:00.000Z",
+      files: [],
+      customers: [
+        {
+          id: "20000000-0000-4000-8000-000000000003",
+          name: "Cantina Sociale Valpolicella",
+          address: "Via Ca' di Cozzi 22\n37029 San Pietro in Cariano (VR)",
+          customerAddress: "",
+          phone: "+39 045 770 1262",
+          email: "logistica@cantinavalpolicella.it",
+          notes: "Riferimento: ufficio spedizioni, chiedere di Lucia Fraccaroli.",
+          pallets: [],
+        },
+      ],
+      articles: [
+        {
+          id: "30000000-0000-4000-8000-000000000031",
+          customerId: "20000000-0000-4000-8000-000000000003",
+          description: "Cartoni vino rosso 6 bottiglie, annata 2024",
+          quantity: 80,
+          unit: "ct",
+          weightKg: 960,
+          availability: "deposito",
+          place: "Magazzino A",
+          shares: [],
+          notes: "Fragile. Etichetta «alto» verso l'alto, non ribaltare.",
+        },
+        {
+          id: "30000000-0000-4000-8000-000000000032",
+          customerId: "20000000-0000-4000-8000-000000000003",
+          description: "Etichette adesive annata 2026",
+          quantity: 2000,
+          unit: "pz",
+          weightKg: 3.4,
+          availability: "non_disponibile",
+          place: "",
+          shares: [],
+          notes: "Scatola a parte, non appoggiarla sui cartoni.",
+        },
+      ],
+    },
+    {
+      id: "10000000-0000-4000-8000-000000000002",
+      projectName: "Ricambi Bianchi e ferramenta",
+      shipDate: "2026-11-05",
+      carrier: "R.M.G.",
+      status: "in_carico",
+      shippedAt: null,
+      tracking: "",
+      driveUrl: "",
+      notes:
+        "Due fermate: prima Buccinasco, poi Milano centro. Ritiro corriere previsto alle 16:00 in baia 3. Bancali EUR da rendere.",
+      createdAt: "2026-11-03T07:40:00.000Z",
+      updatedAt: "2026-11-03T09:10:00.000Z",
+      files: [],
+      customers: [
+        {
+          id: "20000000-0000-4000-8000-000000000001",
+          name: "Officine Meccaniche Bianchi S.r.l.",
+          address: "Via dell'Industria 18\n20090 Buccinasco (MI)",
+          customerAddress: "",
+          phone: "+39 02 4578 2210",
+          email: "ordini@ombianchi.it",
+          notes: "Riferimento DDT 2026/318. Accettano solo bancali EUR.",
+          pallets: [],
+        },
+        {
+          id: "20000000-0000-4000-8000-000000000002",
+          name: "Ferramenta Rossi & Figli S.n.c.",
+          address: "Corso Venezia 44\n20121 Milano (MI)",
+          customerAddress: "",
+          phone: "+39 02 7600 1844",
+          email: "magazzino@ferrerossi.it",
+          notes: "Citofono «Rossi», piano terra. ZTL: il corriere ha il permesso giornaliero.",
+          pallets: [],
+        },
+      ],
+      articles: [
+        {
+          id: "30000000-0000-4000-8000-000000000021",
+          customerId: "20000000-0000-4000-8000-000000000001",
+          description: "Bulloni M12×40 zincati, classe 8.8",
+          quantity: 240,
+          unit: "pz",
+          weightKg: 18.5,
+          availability: "fornitore",
+          place: "Bulloneria Nord",
+          shares: [],
+          notes: "Scatole da 40 pezzi, già etichettate.",
+        },
+        {
+          id: "30000000-0000-4000-8000-000000000022",
+          customerId: "20000000-0000-4000-8000-000000000001",
+          description: "Guarnizioni OR 30×3 NBR",
+          quantity: 500,
+          unit: "pz",
+          weightKg: 2.1,
+          availability: "deposito",
+          place: "Baia 3",
+          shares: [],
+          notes: "",
+        },
+        {
+          id: "30000000-0000-4000-8000-000000000023",
+          customerId: "20000000-0000-4000-8000-000000000002",
+          description: "Cassette attrezzi professionali, 62 pezzi",
+          quantity: 12,
+          unit: "pz",
+          weightKg: 54,
+          availability: "fornitore",
+          place: "Utensileria Rossi",
+          shares: [],
+          notes: "Una cassetta per collo. Non sovrapporre più di due.",
+        },
+      ],
+    },
+    {
+      id: "10000000-0000-4000-8000-000000000001",
+      projectName: "Biancheria Hotel Belvedere",
+      shipDate: "2026-10-28",
+      carrier: "DHL Freight",
+      status: "consegnato",
+      shippedAt: null,
+      tracking: "",
+      driveUrl: "",
+      notes: "Consegna firmata in portineria da Marco Viel alle 9:20. Nessun rilievo sui colli.",
+      createdAt: "2026-10-27T08:15:00.000Z",
+      updatedAt: "2026-10-28T08:25:00.000Z",
+      files: [],
+      customers: [
+        {
+          id: "20000000-0000-4000-8000-000000000004",
+          name: "Hotel Belvedere S.p.A.",
+          address: "Lungomare Adriatico 7\n30016 Jesolo (VE)",
+          customerAddress: "",
+          phone: "+39 0421 370 220",
+          email: "acquisti@hotelbelvedere.it",
+          notes: "Scarico dal retro, varco fornitori. Prenotato alle 8:30.",
+          pallets: [],
+        },
+      ],
+      articles: [
+        {
+          id: "30000000-0000-4000-8000-000000000011",
+          customerId: "20000000-0000-4000-8000-000000000004",
+          description: "Biancheria letto matrimoniale, set completo",
+          quantity: 40,
+          unit: "pz",
+          weightKg: 86,
+          availability: "deposito",
+          place: "Magazzino B",
+          shares: [],
+          notes: "Sacchi sigillati, già contati.",
+        },
+        {
+          id: "30000000-0000-4000-8000-000000000012",
+          customerId: "20000000-0000-4000-8000-000000000004",
+          description: "Asciugamani spugna 500 g",
+          quantity: 120,
+          unit: "pz",
+          weightKg: 42,
+          availability: null,
+          place: "",
+          shares: [],
+          notes: "",
+        },
+      ],
+    },
+  ];
+}
+
+export function createSeedEnvelope(): StorageEnvelope {
+  return {
+    version: 1,
+    shipments: createSeedShipments(),
+  };
+}

@@ -1,0 +1,32 @@
+{
+  "name": "gestione-carichi-magazzino",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Registro dei carichi merce in uscita da un deposito. Next.js, dati nel browser.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "utente": "node scripts/create-user.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
+    "@tailwindcss/oxide": "^4.3.4",
+    "@tailwindcss/postcss": "^4.3.4",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "lightningcss": "^1.33.0",
+    "next": "^16.4.4",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "postcss": "^8.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.3.4",
+    "typescript": "^5.9.0"
+  }
+}

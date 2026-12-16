@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.DS_Store
+*.log
+
+# Copia locale del registro. Su Vercel i dati vivi sono più recenti.
+data
+.vercel
+.env*.local
+
+# Note locali con chiavi. Non fanno parte del sito.
+*.rtf
